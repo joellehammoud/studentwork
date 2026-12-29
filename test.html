@@ -1,0 +1,17 @@
+<meta name="viewport" content="width=device-width">
+<form action="api.php" method="post" target="_blank">
+  <input type="hidden" name="action" value="register">
+  <input type="hidden" name="name" value="Joelle">
+  <p>Email: <input name="email" type="email"></p>
+  <p>Password: <input name="password" value="123456"></p>
+  <p id="q">Loading...</p>
+  <input type="hidden" name="captcha_id" id="id">
+  <p>Answer: <input name="captcha"></p>
+  <button>Register</button>
+</form>
+<script>
+fetch('api.php?action=captcha', {cache: 'no-store'}).then(r => r.json()).then(j => {
+  q.textContent = j.data.question;
+  id.value = j.data.captcha_id;
+});
+</script>
